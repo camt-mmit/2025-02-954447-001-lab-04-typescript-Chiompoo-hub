@@ -1,51 +1,34 @@
-import createinputListComponent from './input-list-component.ts';
+import { createInputListComponent } from './input-list-component';
 
-/**
- * Create input-list component.
- *
- * @param componentElem
- *
- * @returns
- */
-
-export function createComponent(container) {
-  const templateElem = container.querySelector('.app-number-section');
-
-  if (templateElem === null) {
-    throw new Error('Template .app-tmp-number-component is not found');
-  }
+export function createComponent(container: HTMLElement): void {
+  const templateElem = container.querySelector<HTMLElement>(
+    '.app-number-section',
+  );
+  if (!templateElem) throw new Error('Template .app-number-section not found');
 
   const sectionListContainer = templateElem.parentElement;
+  if (!sectionListContainer) throw new Error('Template does not have a parent');
 
-  if (sectionListContainer === null) {
-    throw new Error('Template .app-tmp-number-component does not have parent');
-  }
+  const createSectionContainer = (): void => {
+    const sectionContainer = templateElem.cloneNode(true) as HTMLElement;
 
-  const createSectionContainer = () => {
-    const sectionContainer =
-      templateElem.textContent.cloneNode(true).firstElementChild;
-
-    sectionContainer.addEventListener('click', (ev) => {
-      if (
-        (ev.target as HTMLElement | null)?.matches?.(
-          '.app-cmd-remove-section',
-        ) ??
-        false
-      ) {
-        sectionContainer.remove();
-      }
+    sectionContainer.addEventListener('click', (ev: MouseEvent) => {
+      const target = ev.target as HTMLElement | null;
+      if (target?.matches('.app-cmd-remove-section')) sectionContainer.remove();
     });
 
-    createinputListComponent();
-
-    sectionListContainer.append(inputListContainer);
+    // สร้าง input list component และ append
+    const inputListContainer = createInputListComponent(); // <- เรียกถูกชื่อ
+    sectionContainer.appendChild(inputListContainer);
+    sectionListContainer.appendChild(sectionContainer);
   };
 
-  container.addEventListener('click', (ev) => {
-    if ((ev.target as HTMLElement | null)?.matches('.app-cmd-add-section')) {
-      createInputComponent();
-    }
+  container.addEventListener('click', (ev: MouseEvent) => {
+    const target = ev.target as HTMLElement | null;
+    if (target?.matches('.app-cmd-add-section')) createSectionContainer();
   });
 
-  createinputListComponent();
+  // สร้าง input list component เริ่มต้น
+  const initialInputList = createInputListComponent(); // <- เรียกถูกชื่อ
+  sectionListContainer.appendChild(initialInputList);
 }
