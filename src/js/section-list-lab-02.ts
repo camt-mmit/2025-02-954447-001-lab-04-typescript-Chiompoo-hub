@@ -1,4 +1,4 @@
-import { createInputListComponent } from './input-list-component';
+import { createComponent as createInputListComponent } from './input-list-component';
 
 export function createComponent(container: HTMLElement): void {
   const templateElem = container.querySelector<HTMLElement>(
@@ -18,8 +18,7 @@ export function createComponent(container: HTMLElement): void {
     });
 
     // สร้าง input list component และ append
-    const inputListContainer = createInputListComponent(); // <- เรียกถูกชื่อ
-    sectionContainer.appendChild(inputListContainer);
+    createInputListComponent(sectionContainer);
     sectionListContainer.appendChild(sectionContainer);
   };
 
@@ -28,7 +27,5 @@ export function createComponent(container: HTMLElement): void {
     if (target?.matches('.app-cmd-add-section')) createSectionContainer();
   });
 
-  // สร้าง input list component เริ่มต้น
-  const initialInputList = createInputListComponent(); // <- เรียกถูกชื่อ
-  sectionListContainer.appendChild(initialInputList);
+  createInputListComponent(sectionListContainer);
 }
